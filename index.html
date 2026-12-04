@@ -7,14 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-      }
-    }
-  </script>
   <style>
     :root {
       --bg: #0b0e13;
@@ -95,9 +87,7 @@
       cursor: pointer;
     }
 
-    .brand-pill:hover {
-      color: var(--text);
-    }
+    .brand-pill:hover { color: var(--text); }
 
     .icon-circle {
       width: 58px;
@@ -112,10 +102,7 @@
       font-size: 1.6rem;
     }
 
-    .icon-circle svg {
-      width: 26px;
-      height: 26px;
-    }
+    .icon-circle svg { width: 26px; height: 26px; }
 
     h1 {
       font-size: 1.3rem;
@@ -131,7 +118,6 @@
       margin-bottom: 18px;
     }
 
-    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -160,7 +146,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
-    /* Inputs */
     .field {
       text-align: left;
       margin-bottom: 13px;
@@ -187,16 +172,9 @@
       transition: border-color 0.15s ease;
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 96px; resize: vertical; }
 
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    /* Buttons */
     button.action {
       width: 100%;
       padding: 13px 16px;
@@ -209,32 +187,14 @@
       transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
     }
 
-    button.action:active {
-      transform: scale(0.98);
-    }
+    button.action:active { transform: scale(0.98); }
+    button.action:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    button.action:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-primary { background: var(--accent); color: #061310; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #061310;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .btn-warm {
-      background: var(--warm);
-      color: #ffffff;
-    }
-
-    .btn-warm:hover:not(:disabled) {
-      background: var(--warm-hover);
-    }
+    .btn-warm { background: var(--warm); color: #ffffff; }
+    .btn-warm:hover:not(:disabled) { background: var(--warm-hover); }
 
     .btn-danger {
       background: rgba(248, 113, 113, 0.14);
@@ -242,10 +202,7 @@
       border: 1px solid rgba(248, 113, 113, 0.35);
       margin-top: 8px;
     }
-
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(248, 113, 113, 0.24);
-    }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.24); }
 
     .btn-secondary {
       background: transparent;
@@ -254,10 +211,7 @@
       font-weight: 500;
       font-size: 0.85rem;
     }
-
-    .btn-secondary:hover {
-      color: var(--text);
-    }
+    .btn-secondary:hover { color: var(--text); }
 
     .status {
       margin-top: 10px;
@@ -265,16 +219,10 @@
       color: var(--muted);
       min-height: 18px;
     }
+    .status.error { color: var(--danger); }
+    .status.success { color: var(--accent); }
 
-    .status.error {
-      color: var(--danger);
-    }
-
-    .status.success {
-      color: var(--accent);
-    }
-
-    /* Tree Stage (Winter Night Scenery + 3D Tree + Snow Animation) */
+    /* Tree Stage */
     .tree-stage {
       position: relative;
       width: 100%;
@@ -283,6 +231,7 @@
       padding: 10px;
       border-radius: 18px;
       background:
+        radial-gradient(circle at 50% 44%, rgba(253, 224, 71, 0.1) 0%, transparent 56%),
         radial-gradient(ellipse at 20% 78%, rgba(36, 70, 102, 0.85) 0%, transparent 52%),
         radial-gradient(ellipse at 82% 80%, rgba(28, 58, 88, 0.85) 0%, transparent 54%),
         linear-gradient(180deg, #071322 0%, #0d243c 55%, #193b57 84%, #204661 100%);
@@ -294,7 +243,6 @@
       overflow: hidden;
     }
 
-    /* Subtle snowy ground */
     .tree-stage::after {
       content: "";
       position: absolute;
@@ -308,7 +256,6 @@
       z-index: 1;
     }
 
-    /* Gentle falling snow overlay */
     .snow-layer {
       position: absolute;
       inset: 0;
@@ -334,25 +281,41 @@
       100% { transform: translateY(22px); opacity: 0.4; }
     }
 
-    /* 3D FBX Canvas sitting between back ornaments (z:3) and front ornaments (z:6) */
-    #treeCanvas {
+    /* Realistic Layered SVG Tree (sits between back z:3 and front z:6 ornaments) */
+    .tree-svg {
       position: relative;
       z-index: 4;
-      width: 100%;
-      height: 100%;
-      display: block;
+      width: 270px;
+      height: 325px;
       pointer-events: none;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.58));
+      animation: treeFloat 5.5s ease-in-out infinite;
     }
 
-    .tree-loading {
-      position: absolute;
-      z-index: 4;
-      font-size: 0.8rem;
-      color: var(--muted);
-      pointer-events: none;
+    .tree-star {
+      transform-origin: 120px 26px;
+      animation: starTwinkle 2.6s ease-in-out infinite;
     }
 
-    /* No z-index here so ornaments can pass behind (z:3) and in front (z:6) of the 3D tree (z:4) */
+    .bulb { animation: bulbGlow 2.4s ease-in-out infinite alternate; }
+    .bulb.b2 { animation-delay: 0.7s; }
+    .bulb.b3 { animation-delay: 1.4s; }
+
+    @keyframes treeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.75)); opacity: 1; }
+      50% { filter: drop-shadow(0 0 14px rgba(254, 240, 138, 1)); opacity: 0.9; }
+    }
+
+    @keyframes bulbGlow {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
     .ornaments-layer {
       position: absolute;
       inset: 0;
@@ -370,9 +333,7 @@
       will-change: left, top, transform, opacity;
     }
 
-    .ornament-item:hover {
-      filter: brightness(1.18);
-    }
+    .ornament-item:hover { filter: brightness(1.18); }
 
     .ornament-emoji {
       font-size: 1.05rem;
@@ -400,7 +361,6 @@
       margin-bottom: 10px;
     }
 
-    /* Owner Wishes List */
     .wishes-list {
       text-align: left;
       max-height: 220px;
@@ -427,11 +387,7 @@
       margin-bottom: 4px;
     }
 
-    .wish-card-time {
-      font-size: 0.7rem;
-      font-weight: 400;
-      color: var(--muted);
-    }
+    .wish-card-time { font-size: 0.7rem; font-weight: 400; color: var(--muted); }
 
     .wish-card-body {
       font-size: 0.88rem;
@@ -441,32 +397,17 @@
       word-break: break-word;
     }
 
-    /* Share Box */
     .share-box {
       display: flex;
       gap: 6px;
       margin-bottom: 10px;
     }
 
-    .share-box input {
-      font-size: 0.8rem;
-      padding: 10px 12px;
-      color: var(--muted);
-    }
+    .share-box input { font-size: 0.8rem; padding: 10px 12px; color: var(--muted); }
+    .share-box button { width: auto; padding: 0 14px; flex-shrink: 0; }
 
-    .share-box button {
-      width: auto;
-      padding: 0 14px;
-      flex-shrink: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .step {
-      animation: fadeIn 0.2s ease;
-    }
+    .hidden { display: none !important; }
+    .step { animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -493,7 +434,6 @@
         <button id="tabLogin" class="tab-btn" type="button">Open My Tree</button>
       </div>
 
-      <!-- Create Form -->
       <div id="form-create">
         <div class="field">
           <label for="createNameInput">Your name</label>
@@ -506,7 +446,6 @@
         <button id="createTreeBtn" class="action btn-primary" type="button">Create My Tree</button>
       </div>
 
-      <!-- Login Form -->
       <div id="form-login" class="hidden">
         <div class="field">
           <label for="loginNameInput">Your tree name</label>
@@ -527,10 +466,100 @@
       <h1 id="treeHeading">Wish Tree</h1>
       <div id="treeMeta" class="meta-strip">0 wishes · Expires in 48h</div>
 
-      <div class="tree-stage" id="treeStage">
+      <div class="tree-stage">
         <div class="snow-layer"></div>
-        <div id="treeLoading" class="tree-loading">Loading tree...</div>
-        <canvas id="treeCanvas"></canvas>
+
+        <!-- Instant-load Layered Realistic Pine SVG -->
+        <svg class="tree-svg" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pineTop" x1="120" y1="36" x2="120" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38a169"/><stop offset="65%" stop-color="#1e6f47"/><stop offset="100%" stop-color="#11482d"/>
+            </linearGradient>
+            <linearGradient id="pineMid1" x1="120" y1="84" x2="120" y2="164" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2f8f5c"/><stop offset="65%" stop-color="#19613e"/><stop offset="100%" stop-color="#0e3c25"/>
+            </linearGradient>
+            <linearGradient id="pineMid2" x1="120" y1="130" x2="120" y2="212" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#277d4f"/><stop offset="65%" stop-color="#145334"/><stop offset="100%" stop-color="#0b311e"/>
+            </linearGradient>
+            <linearGradient id="pineBot" x1="120" y1="176" x2="120" y2="254" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#226e45"/><stop offset="65%" stop-color="#11462b"/><stop offset="100%" stop-color="#092818"/>
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="104" y1="246" x2="136" y2="246" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4a2815"/><stop offset="45%" stop-color="#7c4728"/><stop offset="100%" stop-color="#3d2010"/>
+            </linearGradient>
+            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ground shadow -->
+          <ellipse cx="120" cy="274" rx="86" ry="11" fill="#06121d" opacity="0.6"/>
+
+          <!-- Trunk -->
+          <path d="M106 244H134L138 273C126 277 114 277 102 273L106 244Z" fill="url(#trunkGrad)"/>
+
+          <!-- Tier 4 (Bottom boughs + underside shadow) -->
+          <path d="M120 170L24 246C42 254 58 249 74 256C92 262 106 254 120 261C134 254 148 262 166 256C182 249 198 254 216 246L120 170Z" fill="#082416"/>
+          <path d="M120 166L28 242C46 248 61 242 78 250C95 256 108 248 120 255C132 248 145 256 162 250C179 242 194 248 212 242L120 166Z" fill="url(#pineBot)"/>
+
+          <!-- Tier 3 -->
+          <path d="M120 124L40 202C56 209 71 203 86 210C102 216 111 209 120 214C129 209 138 216 154 210C169 203 184 209 200 202L120 124Z" fill="#0a2d1c"/>
+          <path d="M120 120L44 198C60 203 74 198 89 205C103 210 112 204 120 209C128 204 137 210 151 205C166 198 180 203 196 198L120 120Z" fill="url(#pineMid2)"/>
+
+          <!-- Tier 2 -->
+          <path d="M120 80L56 155C70 161 83 156 96 162C107 166 114 161 120 165C126 161 133 166 144 162C157 156 170 161 184 155L120 80Z" fill="#0d3722"/>
+          <path d="M120 76L60 151C74 156 86 151 98 157C108 161 114 156 120 160C126 156 132 161 142 157C154 151 166 156 180 151L120 76Z" fill="url(#pineMid1)"/>
+
+          <!-- Tier 1 (Top crown) -->
+          <path d="M120 38L74 108C86 113 96 109 106 113C113 116 117 113 120 116C123 113 127 116 134 113C144 109 154 113 166 108L120 38Z" fill="url(#pineTop)"/>
+
+          <!-- Soft snow dusting on branch tips -->
+          <path d="M77 104C87 108 95 104 104 108M136 108C145 104 153 108 163 104" stroke="#e2f1ff" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M62 148C74 152 84 147 95 152M145 152C156 147 166 152 178 148" stroke="#e2f1ff" stroke-width="2.8" stroke-linecap="round" opacity="0.5"/>
+          <path d="M47 194C60 199 72 194 86 200M154 200C168 194 180 199 193 194" stroke="#e2f1ff" stroke-width="3" stroke-linecap="round" opacity="0.48"/>
+          <path d="M32 238C47 244 61 238 77 245M163 245C179 238 193 244 208 238" stroke="#e2f1ff" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+
+          <!-- Fairy light garlands -->
+          <path d="M90 95C108 106 132 104 150 92" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+          <path d="M72 140C102 156 138 154 168 136" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+          <path d="M56 186C96 206 146 204 186 182" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+          <path d="M42 230C92 252 152 250 200 226" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round"/>
+
+          <!-- Glowing fairy bulbs -->
+          <g filter="url(#glow)">
+            <circle class="bulb" cx="102" cy="99" r="2.6" fill="#fef08a"/>
+            <circle class="bulb b2" cx="134" cy="100" r="2.6" fill="#fb923c"/>
+            <circle class="bulb b3" cx="86" cy="145" r="2.8" fill="#fca5a5"/>
+            <circle class="bulb" cx="120" cy="151" r="2.8" fill="#fef08a"/>
+            <circle class="bulb b2" cx="152" cy="143" r="2.6" fill="#7dd3fc"/>
+            <circle class="bulb b3" cx="74" cy="191" r="3" fill="#fef08a"/>
+            <circle class="bulb" cx="110" cy="199" r="2.8" fill="#fb923c"/>
+            <circle class="bulb b2" cx="144" cy="197" r="3" fill="#fca5a5"/>
+            <circle class="bulb b3" cx="174" cy="187" r="2.6" fill="#fef08a"/>
+            <circle class="bulb" cx="62" cy="236" r="3" fill="#7dd3fc"/>
+            <circle class="bulb b2" cx="98" cy="244" r="3" fill="#fef08a"/>
+            <circle class="bulb b3" cx="140" cy="244" r="3" fill="#fb923c"/>
+            <circle class="bulb" cx="182" cy="234" r="2.8" fill="#fef08a"/>
+          </g>
+
+          <!-- Glowing Star Topper -->
+          <circle cx="120" cy="27" r="22" fill="url(#starHalo)"/>
+          <path class="tree-star" d="M120 8L125.5 21L139.5 22.5L129 31.8L132 45.5L120 38.5L108 45.5L111 31.8L100.5 22.5L114.5 21L120 8Z" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+
+          <!-- Shaded Gift Boxes at Base -->
+          <rect x="64" y="253" width="24" height="21" rx="3" fill="#dc2626"/>
+          <rect x="74" y="253" width="4.5" height="21" fill="#fde047"/>
+          <rect x="64" y="261" width="24" height="4" fill="#fde047"/>
+          <rect x="150" y="251" width="26" height="23" rx="3" fill="#e2e8f0"/>
+          <rect x="161" y="251" width="4.5" height="23" fill="#ef4444"/>
+          <rect x="150" y="260" width="26" height="4" fill="#ef4444"/>
+          <rect x="128" y="259" width="18" height="15" rx="2.5" fill="#2563eb"/>
+          <rect x="135.5" y="259" width="3.5" height="15" fill="#bfdbfe"/>
+        </svg>
+
         <div id="ornamentsLayer" class="ornaments-layer"></div>
       </div>
 
@@ -554,7 +583,7 @@
       <div id="treeStatus" class="status"></div>
     </section>
 
-    <!-- VIEW 3: Location Step (before writing a wish) -->
+    <!-- VIEW 3: Location Step -->
     <section id="view-location" class="step hidden">
       <div class="icon-circle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -600,8 +629,6 @@
   </main>
 
   <script type="module">
-    import * as THREE from "three";
-    import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
     import { getDatabase, ref, push, set, get, remove } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 
@@ -622,129 +649,8 @@
       );
     }
 
-    // ----------------- 3D FBX Tree Renderer (tree.fbx) -----------------
-    const treeStage = document.getElementById("treeStage");
-    const treeCanvas = document.getElementById("treeCanvas");
-    const treeLoading = document.getElementById("treeLoading");
-
-    let threeRenderer = null;
-    let threeScene = null;
-    let threeCamera = null;
-    let treePivot = null;
-    let threeInitialized = false;
-
-    function resizeThree() {
-      if (!threeRenderer || !threeCamera || !treeStage) return;
-      const w = treeStage.clientWidth || 340;
-      const h = treeStage.clientHeight || 345;
-      threeCamera.aspect = w / h;
-      threeCamera.updateProjectionMatrix();
-      threeRenderer.setSize(w, h, false);
-    }
-
-    function initThreeTree() {
-      if (threeInitialized) {
-        resizeThree();
-        return;
-      }
-      threeInitialized = true;
-
-      threeScene = new THREE.Scene();
-
-      const w = treeStage.clientWidth || 340;
-      const h = treeStage.clientHeight || 345;
-      threeCamera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
-      threeCamera.position.set(0, 0.25, 5.4);
-      threeCamera.lookAt(0, 0, 0);
-
-      threeRenderer = new THREE.WebGLRenderer({
-        canvas: treeCanvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance"
-      });
-      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      threeRenderer.setSize(w, h, false);
-      threeRenderer.outputColorSpace = THREE.SRGBColorSpace;
-      threeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      threeRenderer.toneMappingExposure = 1.18;
-
-      // Balanced studio + winter night lighting so FBX colors pop accurately
-      const hemiLight = new THREE.HemisphereLight(0xeef6ff, 0x2a3b4f, 1.35);
-      threeScene.add(hemiLight);
-
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-      threeScene.add(ambientLight);
-
-      const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.8);
-      keyLight.position.set(3.5, 5, 4.5);
-      threeScene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0x8cc8ff, 0.9);
-      rimLight.position.set(-4, 3, -3.5);
-      threeScene.add(rimLight);
-
-      const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
-      fillLight.position.set(0, -1, 4);
-      threeScene.add(fillLight);
-
-      treePivot = new THREE.Group();
-      threeScene.add(treePivot);
-
-      const loader = new FBXLoader();
-      loader.load(
-        "tree.fbx",
-        (fbx) => {
-          // Ensure materials and embedded textures render with accurate sRGB colors
-          fbx.traverse((child) => {
-            if (!child.isMesh) return;
-            const mats = Array.isArray(child.material) ? child.material : [child.material];
-            mats.forEach((mat) => {
-              if (!mat) return;
-              if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
-              if (mat.emissiveMap) mat.emissiveMap.colorSpace = THREE.SRGBColorSpace;
-              if (mat.transparent) mat.alphaTest = 0.25;
-              mat.side = THREE.DoubleSide;
-              mat.needsUpdate = true;
-            });
-          });
-
-          // Auto-scale and center the FBX cleanly inside the stage
-          const box = new THREE.Box3().setFromObject(fbx);
-          const size = box.getSize(new THREE.Vector3());
-          const center = box.getCenter(new THREE.Vector3());
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const targetHeight = 3.15;
-          const scale = targetHeight / maxDim;
-
-          fbx.scale.setScalar(scale);
-          fbx.position.set(-center.x * scale, -center.y * scale - 0.08, -center.z * scale);
-
-          treePivot.add(fbx);
-          if (treeLoading) treeLoading.classList.add("hidden");
-        },
-        undefined,
-        (err) => {
-          console.error("Failed to load tree.fbx:", err);
-          if (treeLoading) treeLoading.textContent = "Could not load tree.fbx";
-        }
-      );
-
-      window.addEventListener("resize", resizeThree);
-
-      function renderLoop(t) {
-        requestAnimationFrame(renderLoop);
-        if (treePivot) {
-          treePivot.rotation.y += 0.0035;
-          treePivot.position.y = Math.sin(t * 0.0014) * 0.04;
-        }
-        threeRenderer.render(threeScene, threeCamera);
-      }
-      requestAnimationFrame(renderLoop);
-    }
-
     const TARGET_ROOM = "General";
-    const EXPIRY_MS = 48 * 60 * 60 * 1000; // 48 hours
+    const EXPIRY_MS = 48 * 60 * 60 * 1000;
     const SESSION_KEY = "kk_wishtree_session";
     const ORNAMENT_EMOJIS = ["🎁", "🎅", "🎄", "❄️", "⭐️"];
 
@@ -764,7 +670,6 @@
       ? ref(database, "messages")
       : ref(database, `rooms/${TARGET_ROOM}/messages`);
 
-    // Views
     const views = {
       auth: document.getElementById("view-auth"),
       tree: document.getElementById("view-tree"),
@@ -812,7 +717,7 @@
     let activeTreeData = null;
     let collectedLocation = null;
 
-    // 3D Conical Orbit Animation State
+    // 3D Conical Orbit Animation
     let orbitNodes = [];
     let orbitFrameId = null;
 
@@ -826,12 +731,12 @@
 
     function startOrbit() {
       if (orbitFrameId !== null) cancelAnimationFrame(orbitFrameId);
-      const speed = 0.00032; // Slow, smooth rotation around the tree
+      const speed = 0.00032;
 
       function tick(now) {
         for (const item of orbitNodes) {
           const angle = item.baseAngle + now * speed;
-          const depth = Math.sin(angle); // -1 (behind tree) to +1 (in front of tree)
+          const depth = Math.sin(angle);
           const x = 50 + Math.cos(angle) * item.rx;
           const y = item.baseY + depth * item.ry;
           const scale = 0.8 + ((depth + 1) / 2) * 0.3;
@@ -852,9 +757,6 @@
     function showView(name) {
       Object.values(views).forEach((v) => v.classList.add("hidden"));
       views[name].classList.remove("hidden");
-      if (name === "tree") {
-        requestAnimationFrame(() => initThreeTree());
-      }
     }
 
     function pickRandomOrnament() {
@@ -902,7 +804,7 @@
       return hrs <= 1 ? "< 1h left" : `${hrs}h left`;
     }
 
-    // ----------------- Auth Tabs -----------------
+    // Auth Tabs
     tabCreate.addEventListener("click", () => {
       tabCreate.classList.add("active");
       tabLogin.classList.remove("active");
@@ -919,7 +821,7 @@
       authStatus.textContent = "";
     });
 
-    // ----------------- Create Tree -----------------
+    // Create Tree
     createTreeBtn.addEventListener("click", async () => {
       const name = createNameInput.value.trim();
       const pin = createPinInput.value.trim();
@@ -956,17 +858,9 @@
         }
 
         const now = Date.now();
-        const newTree = {
-          name,
-          pin,
-          createdAt: now,
-          expiresAt: now + EXPIRY_MS
-        };
-
-        await set(treeRef, newTree);
+        await set(treeRef, { name, pin, createdAt: now, expiresAt: now + EXPIRY_MS });
         saveSession(slug, name, pin);
 
-        // Log tree creation to KK Chat
         await push(chatMessagesRef, {
           type: "text",
           text: `🎄 *New Wish Tree Created*\n*Owner:* ${name}\n*Link:* ${buildTreeUrl(slug)}`,
@@ -989,7 +883,7 @@
       }
     });
 
-    // ----------------- Login to Tree -----------------
+    // Login to Tree
     loginTreeBtn.addEventListener("click", async () => {
       const name = loginNameInput.value.trim();
       const pin = loginPinInput.value.trim();
@@ -1041,7 +935,7 @@
       }
     });
 
-    // ----------------- Load & Render Tree -----------------
+    // Load & Render Tree
     async function loadTree(slug) {
       treeStatus.textContent = "";
       stopOrbit();
@@ -1074,13 +968,11 @@
 
       const session = getSession();
       const isOwner = Boolean(session && session.slug === slug && String(session.pin) === String(data.pin));
-
       const wishesEntries = Object.values(data.wishes || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
       treeHeading.textContent = `${data.name}'s Tree`;
       treeMeta.textContent = `${wishesEntries.length} ${wishesEntries.length === 1 ? "wish" : "wishes"} · ${formatHoursLeft(data.expiresAt)}`;
 
-      // Render orbiting ornaments around the tree (gifts visible to everyone; name above gift visible ONLY to creator)
       ornamentsLayer.innerHTML = "";
       const visibleWishes = wishesEntries.slice(0, 14);
       const count = visibleWishes.length;
@@ -1106,12 +998,11 @@
         });
         ornamentsLayer.appendChild(el);
 
-        // Spread vertically along the cone and evenly around 360 degrees
         const t = count === 1 ? 0.5 : idx / (count - 1);
-        const baseY = 27 + t * 52;       // 27% (near top) to 79% (near base)
-        const rx = 14 + t * 24;          // Wider orbit near the bottom of the tree
-        const ry = 2.6 + t * 2.2;        // Subtle elliptical 3D tilt
-        const baseAngle = idx * 2.39996; // Golden angle distribution
+        const baseY = 27 + t * 52;
+        const rx = 14 + t * 24;
+        const ry = 2.6 + t * 2.2;
+        const baseAngle = idx * 2.39996;
 
         orbitNodes.push({ el, baseY, rx, ry, baseAngle });
       });
@@ -1152,7 +1043,7 @@
       showView("tree");
     }
 
-    // ----------------- Owner Actions -----------------
+    // Owner Actions
     copyLinkBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(shareLinkInput.value);
@@ -1200,7 +1091,7 @@
       showView("auth");
     });
 
-    // ----------------- Navigation Buttons -----------------
+    // Navigation
     topNavBtn.addEventListener("click", () => {
       const sess = getSession();
       if (sess?.slug) {
@@ -1230,7 +1121,7 @@
       else showView("auth");
     });
 
-    // ----------------- Visitor Wish Flow -----------------
+    // Visitor Wish Flow
     document.getElementById("leaveWishBtn").addEventListener("click", () => {
       collectedLocation = null;
       locStatus.textContent = "";
@@ -1290,7 +1181,6 @@
       else showView("auth");
     });
 
-    // Submit Wish (automatically picks a random emoji + saves to owner's tree + posts to KK Chat)
     sendGiftBtn.addEventListener("click", async () => {
       const senderName = senderNameInput.value.trim();
       const giftMessage = giftMsgInput.value.trim();
@@ -1330,7 +1220,6 @@
       ].join("\n");
 
       try {
-        // 1. Save wish privately to this specific tree only
         await push(ref(database, `trees/${activeTreeSlug}/wishes`), {
           from: senderName,
           message: giftMessage,
@@ -1338,7 +1227,6 @@
           timestamp: now
         });
 
-        // 2. Post summary to KK Chat as SendAGift
         await push(chatMessagesRef, {
           type: "text",
           text: formattedChatText,
@@ -1360,7 +1248,7 @@
       }
     });
 
-    // ----------------- Boot -----------------
+    // Boot
     (async function init() {
       const params = new URLSearchParams(window.location.search);
       const treeParam = toSlug(params.get("tree"));
