@@ -328,9 +328,10 @@
 
     .tree-svg {
       position: relative;
-      z-index: 3;
+      z-index: 4;
       width: 265px;
       height: 310px;
+      pointer-events: none;
       filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
       animation: treeFloat 5s ease-in-out infinite;
     }
@@ -350,37 +351,26 @@
       50% { filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)); opacity: 0.88; }
     }
 
+    /* No z-index here so ornaments can pass behind (z:3) and in front (z:6) of the tree (z:4) */
     .ornaments-layer {
       position: absolute;
       inset: 0;
-      z-index: 5;
       pointer-events: none;
     }
 
     .ornament-item {
       position: absolute;
-      transform: translate(-50%, -50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
       pointer-events: auto;
       cursor: pointer;
-      animation: giftBob 3.6s ease-in-out infinite;
-    }
-
-    .ornament-item:nth-child(even) {
-      animation-delay: 0.9s;
-      animation-duration: 4.2s;
-    }
-
-    @keyframes giftBob {
-      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
-      50% { transform: translate(-50%, -50%) translateY(-4px); }
+      will-change: left, top, transform, opacity;
     }
 
     .ornament-item:hover {
-      filter: brightness(1.15);
+      filter: brightness(1.18);
     }
 
     .ornament-emoji {
@@ -412,7 +402,7 @@
     /* Ornament Picker */
     .ornament-picker {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 14px;
     }
@@ -617,11 +607,10 @@
 
       <div class="ornament-picker" id="ornamentPicker">
         <button type="button" class="orn-choice selected" data-orn="🎁">🎁</button>
-        <button type="button" class="orn-choice" data-orn="⭐">⭐</button>
-        <button type="button" class="orn-choice" data-orn="💌">💌</button>
-        <button type="button" class="orn-choice" data-orn="🔔">🔔</button>
+        <button type="button" class="orn-choice" data-orn="🎅">🎅</button>
+        <button type="button" class="orn-choice" data-orn="🎄">🎄</button>
         <button type="button" class="orn-choice" data-orn="❄️">❄️</button>
-        <button type="button" class="orn-choice" data-orn="🎀">🎀</button>
+        <button type="button" class="orn-choice" data-orn="⭐️">⭐️</button>
       </div>
 
       <div class="field">
@@ -673,6 +662,7 @@
     const TARGET_ROOM = "General";
     const EXPIRY_MS = 48 * 60 * 60 * 1000; // 48 hours
     const SESSION_KEY = "kk_wishtree_session";
+    const ORNAMENT_EMOJIS = ["🎁", "🎅", "🎄", "❄️", "⭐️"];
 
     const firebaseConfig = {
       apiKey: "AIzaSyBCJI2YgCLUyI0U9ufRfCujRjDDTeP-lNY",
@@ -739,13 +729,42 @@
     let selectedOrnament = "🎁";
     let collectedLocation = null;
 
-    // Ornament coordinates on the big tree (%)
-    const ORNAMENT_SLOTS = [
-      { x: 50, y: 29 }, { x: 40, y: 41 }, { x: 60, y: 41 },
-      { x: 33, y: 55 }, { x: 50, y: 52 }, { x: 67, y: 55 },
-      { x: 26, y: 69 }, { x: 42, y: 67 }, { x: 58, y: 67 },
-      { x: 74, y: 69 }, { x: 36, y: 80 }, { x: 64, y: 80 }
-    ];
+    // 3D Conical Orbit Animation State
+    let orbitNodes = [];
+    let orbitFrameId = null;
+
+    function stopOrbit() {
+      if (orbitFrameId !== null) {
+        cancelAnimationFrame(orbitFrameId);
+        orbitFrameId = null;
+      }
+      orbitNodes = [];
+    }
+
+    function startOrbit() {
+      if (orbitFrameId !== null) cancelAnimationFrame(orbitFrameId);
+      const speed = 0.00032; // Slow, smooth rotation around the tree
+
+      function tick(now) {
+        for (const item of orbitNodes) {
+          const angle = item.baseAngle + now * speed;
+          const depth = Math.sin(angle); // -1 (behind tree) to +1 (in front of tree)
+          const x = 50 + Math.cos(angle) * item.rx;
+          const y = item.baseY + depth * item.ry;
+          const scale = 0.8 + ((depth + 1) / 2) * 0.3;
+          const opacity = depth >= 0 ? 1 : 0.62 + ((depth + 1) / 2) * 0.35;
+
+          item.el.style.left = `${x}%`;
+          item.el.style.top = `${y}%`;
+          item.el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+          item.el.style.opacity = opacity.toFixed(2);
+          item.el.style.zIndex = depth >= 0 ? "6" : "3";
+        }
+        orbitFrameId = requestAnimationFrame(tick);
+      }
+
+      orbitFrameId = requestAnimationFrame(tick);
+    }
 
     function showView(name) {
       Object.values(views).forEach((v) => v.classList.add("hidden"));
@@ -935,6 +954,8 @@
     // ----------------- Load & Render Tree -----------------
     async function loadTree(slug) {
       treeStatus.textContent = "";
+      stopOrbit();
+
       const treeRef = ref(database, `trees/${slug}`);
       const snap = await get(treeRef);
 
@@ -969,17 +990,21 @@
       treeHeading.textContent = `${data.name}'s Tree`;
       treeMeta.textContent = `${wishesEntries.length} ${wishesEntries.length === 1 ? "wish" : "wishes"} · ${formatHoursLeft(data.expiresAt)}`;
 
-      // Render ornaments on the tree (gifts visible to everyone; name above gift visible ONLY to creator)
+      // Render orbiting ornaments around the tree (gifts visible to everyone; name above gift visible ONLY to creator)
       ornamentsLayer.innerHTML = "";
-      wishesEntries.slice(0, ORNAMENT_SLOTS.length).forEach((w, idx) => {
-        const slot = ORNAMENT_SLOTS[idx];
+      const visibleWishes = wishesEntries.slice(0, 14);
+      const count = visibleWishes.length;
+
+      visibleWishes.forEach((w, idx) => {
+        const emoji = ORNAMENT_EMOJIS.includes(w.ornament)
+          ? w.ornament
+          : ORNAMENT_EMOJIS[idx % ORNAMENT_EMOJIS.length];
+
         const el = document.createElement("div");
         el.className = "ornament-item";
-        el.style.left = `${slot.x}%`;
-        el.style.top = `${slot.y}%`;
         el.innerHTML = `
           ${isOwner ? `<span class="ornament-name">${escapeHtml(w.from || "Friend")}</span>` : ""}
-          <span class="ornament-emoji">${escapeHtml(w.ornament || "🎁")}</span>
+          <span class="ornament-emoji">${escapeHtml(emoji)}</span>
         `;
         el.addEventListener("click", () => {
           if (isOwner) {
@@ -990,7 +1015,18 @@
           }
         });
         ornamentsLayer.appendChild(el);
+
+        // Spread vertically along the cone and evenly around 360 degrees
+        const t = count === 1 ? 0.5 : idx / (count - 1);
+        const baseY = 27 + t * 52;       // 27% (near top) to 79% (near base)
+        const rx = 14 + t * 24;          // Wider orbit near the bottom of the tree
+        const ry = 2.6 + t * 2.2;        // Subtle elliptical 3D tilt
+        const baseAngle = idx * 2.39996; // Golden angle distribution
+
+        orbitNodes.push({ el, baseY, rx, ry, baseAngle });
       });
+
+      if (orbitNodes.length > 0) startOrbit();
 
       if (isOwner) {
         visitorControls.classList.add("hidden");
@@ -1001,13 +1037,16 @@
         if (wishesEntries.length === 0) {
           ownerWishesList.innerHTML = `<div class="wish-card"><div class="wish-card-body" style="color:var(--muted);text-align:center;">No wishes yet. Share your link above to get started.</div></div>`;
         } else {
-          wishesEntries.forEach((w) => {
+          wishesEntries.forEach((w, idx) => {
             const card = document.createElement("div");
             card.className = "wish-card";
+            const emoji = ORNAMENT_EMOJIS.includes(w.ornament)
+              ? w.ornament
+              : ORNAMENT_EMOJIS[idx % ORNAMENT_EMOJIS.length];
             const timeStr = new Date(w.timestamp || Date.now()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
             card.innerHTML = `
               <div class="wish-card-head">
-                <span>${escapeHtml(w.ornament || "🎁")} ${escapeHtml(w.from || "Friend")}</span>
+                <span>${escapeHtml(emoji)} ${escapeHtml(w.from || "Friend")}</span>
                 <span class="wish-card-time">${timeStr}</span>
               </div>
               <div class="wish-card-body">${escapeHtml(w.message)}</div>
@@ -1047,6 +1086,7 @@
 
       try {
         await remove(ref(database, `trees/${activeTreeSlug}`));
+        stopOrbit();
         clearSession();
         activeTreeSlug = null;
         activeTreeData = null;
@@ -1064,6 +1104,7 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopOrbit();
       clearSession();
       setUrlTree(null);
       showView("auth");
@@ -1076,17 +1117,20 @@
         setUrlTree(sess.slug);
         loadTree(sess.slug);
       } else {
+        stopOrbit();
         setUrlTree(null);
         showView("auth");
       }
     });
 
     document.getElementById("createOwnBtn").addEventListener("click", () => {
+      stopOrbit();
       setUrlTree(null);
       showView("auth");
     });
 
     document.getElementById("doneCreateOwnBtn").addEventListener("click", () => {
+      stopOrbit();
       setUrlTree(null);
       showView("auth");
     });
@@ -1147,6 +1191,14 @@
       giftMsgInput.value = "";
       msgStatus.textContent = "";
       sendGiftBtn.disabled = false;
+
+      // Pick a varied default ornament from 🎁🎅🎄❄️⭐️
+      const randomOrn = ORNAMENT_EMOJIS[Math.floor(Math.random() * ORNAMENT_EMOJIS.length)];
+      selectedOrnament = randomOrn;
+      document.querySelectorAll(".orn-choice").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.orn === randomOrn);
+      });
+
       showView("write");
       senderNameInput.focus();
     }
