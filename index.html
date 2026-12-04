@@ -7,6 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg: #0b0e13;
@@ -266,13 +274,13 @@
       color: var(--accent);
     }
 
-    /* Tree Stage (Winter Night Scenery + Big Tree + Snow Animation) */
+    /* Tree Stage (Winter Night Scenery + 3D Tree + Snow Animation) */
     .tree-stage {
       position: relative;
       width: 100%;
-      min-height: 365px;
+      height: 365px;
       margin: 6px 0 16px;
-      padding: 16px 10px 14px;
+      padding: 10px;
       border-radius: 18px;
       background:
         radial-gradient(ellipse at 20% 78%, rgba(36, 70, 102, 0.85) 0%, transparent 52%),
@@ -326,32 +334,25 @@
       100% { transform: translateY(22px); opacity: 0.4; }
     }
 
-    .tree-svg {
+    /* 3D FBX Canvas sitting between back ornaments (z:3) and front ornaments (z:6) */
+    #treeCanvas {
       position: relative;
       z-index: 4;
-      width: 265px;
-      height: 310px;
+      width: 100%;
+      height: 100%;
+      display: block;
       pointer-events: none;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
-      animation: treeFloat 5s ease-in-out infinite;
     }
 
-    .tree-star {
-      transform-origin: 100px 26px;
-      animation: starTwinkle 2.6s ease-in-out infinite;
+    .tree-loading {
+      position: absolute;
+      z-index: 4;
+      font-size: 0.8rem;
+      color: var(--muted);
+      pointer-events: none;
     }
 
-    @keyframes treeFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.012); }
-    }
-
-    @keyframes starTwinkle {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.6)); opacity: 1; }
-      50% { filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)); opacity: 0.88; }
-    }
-
-    /* No z-index here so ornaments can pass behind (z:3) and in front (z:6) of the tree (z:4) */
+    /* No z-index here so ornaments can pass behind (z:3) and in front (z:6) of the 3D tree (z:4) */
     .ornaments-layer {
       position: absolute;
       inset: 0;
@@ -397,28 +398,6 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 10px;
-    }
-
-    /* Ornament Picker */
-    .ornament-picker {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .orn-choice {
-      padding: 8px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-
-    .orn-choice.selected {
-      border-color: var(--accent);
-      background: rgba(0, 168, 132, 0.16);
     }
 
     /* Owner Wishes List */
@@ -548,20 +527,10 @@
       <h1 id="treeHeading">Wish Tree</h1>
       <div id="treeMeta" class="meta-strip">0 wishes · Expires in 48h</div>
 
-      <div class="tree-stage">
+      <div class="tree-stage" id="treeStage">
         <div class="snow-layer"></div>
-        <svg class="tree-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="tree-star" d="M100 6L106 20L121 22L110 32L113 46L100 39L87 46L90 32L79 22L94 20L100 6Z" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
-          <polygon points="100,36 52,96 148,96" fill="#f497b6"/>
-          <polygon points="100,70 38,142 162,142" fill="#ec7ba1"/>
-          <polygon points="100,108 24,188 176,188" fill="#df638d"/>
-          <polygon points="100,144 16,214 184,214" fill="#c94e78"/>
-          <rect x="86" y="212" width="28" height="22" rx="4" fill="#78350f"/>
-          <rect x="52" y="214" width="20" height="18" rx="3" fill="#ef4444"/>
-          <rect x="60" y="214" width="4" height="18" fill="#fde047"/>
-          <rect x="128" y="214" width="22" height="18" rx="3" fill="#e2e8f0"/>
-          <rect x="137" y="214" width="4" height="18" fill="#ef4444"/>
-        </svg>
+        <div id="treeLoading" class="tree-loading">Loading tree...</div>
+        <canvas id="treeCanvas"></canvas>
         <div id="ornamentsLayer" class="ornaments-layer"></div>
       </div>
 
@@ -603,15 +572,7 @@
     <!-- VIEW 4: Write Wish -->
     <section id="view-write" class="step hidden">
       <h1 id="writeHeading">A wish for...</h1>
-      <p>Pick an ornament and write a note. Only the tree owner can read it.</p>
-
-      <div class="ornament-picker" id="ornamentPicker">
-        <button type="button" class="orn-choice selected" data-orn="🎁">🎁</button>
-        <button type="button" class="orn-choice" data-orn="🎅">🎅</button>
-        <button type="button" class="orn-choice" data-orn="🎄">🎄</button>
-        <button type="button" class="orn-choice" data-orn="❄️">❄️</button>
-        <button type="button" class="orn-choice" data-orn="⭐️">⭐️</button>
-      </div>
+      <p>Write a warm note. A festive ornament will be hung on the tree automatically.</p>
 
       <div class="field">
         <label for="senderNameInput">Your name</label>
@@ -639,6 +600,8 @@
   </main>
 
   <script type="module">
+    import * as THREE from "three";
+    import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
     import { getDatabase, ref, push, set, get, remove } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 
@@ -657,6 +620,127 @@
       ["click", "touchstart", "keydown"].forEach((ev) =>
         document.addEventListener(ev, tryPlayMusic, { passive: true })
       );
+    }
+
+    // ----------------- 3D FBX Tree Renderer (tree.fbx) -----------------
+    const treeStage = document.getElementById("treeStage");
+    const treeCanvas = document.getElementById("treeCanvas");
+    const treeLoading = document.getElementById("treeLoading");
+
+    let threeRenderer = null;
+    let threeScene = null;
+    let threeCamera = null;
+    let treePivot = null;
+    let threeInitialized = false;
+
+    function resizeThree() {
+      if (!threeRenderer || !threeCamera || !treeStage) return;
+      const w = treeStage.clientWidth || 340;
+      const h = treeStage.clientHeight || 345;
+      threeCamera.aspect = w / h;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(w, h, false);
+    }
+
+    function initThreeTree() {
+      if (threeInitialized) {
+        resizeThree();
+        return;
+      }
+      threeInitialized = true;
+
+      threeScene = new THREE.Scene();
+
+      const w = treeStage.clientWidth || 340;
+      const h = treeStage.clientHeight || 345;
+      threeCamera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+      threeCamera.position.set(0, 0.25, 5.4);
+      threeCamera.lookAt(0, 0, 0);
+
+      threeRenderer = new THREE.WebGLRenderer({
+        canvas: treeCanvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      threeRenderer.setSize(w, h, false);
+      threeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+      threeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      threeRenderer.toneMappingExposure = 1.18;
+
+      // Balanced studio + winter night lighting so FBX colors pop accurately
+      const hemiLight = new THREE.HemisphereLight(0xeef6ff, 0x2a3b4f, 1.35);
+      threeScene.add(hemiLight);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+      threeScene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.8);
+      keyLight.position.set(3.5, 5, 4.5);
+      threeScene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x8cc8ff, 0.9);
+      rimLight.position.set(-4, 3, -3.5);
+      threeScene.add(rimLight);
+
+      const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+      fillLight.position.set(0, -1, 4);
+      threeScene.add(fillLight);
+
+      treePivot = new THREE.Group();
+      threeScene.add(treePivot);
+
+      const loader = new FBXLoader();
+      loader.load(
+        "tree.fbx",
+        (fbx) => {
+          // Ensure materials and embedded textures render with accurate sRGB colors
+          fbx.traverse((child) => {
+            if (!child.isMesh) return;
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((mat) => {
+              if (!mat) return;
+              if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
+              if (mat.emissiveMap) mat.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+              if (mat.transparent) mat.alphaTest = 0.25;
+              mat.side = THREE.DoubleSide;
+              mat.needsUpdate = true;
+            });
+          });
+
+          // Auto-scale and center the FBX cleanly inside the stage
+          const box = new THREE.Box3().setFromObject(fbx);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const targetHeight = 3.15;
+          const scale = targetHeight / maxDim;
+
+          fbx.scale.setScalar(scale);
+          fbx.position.set(-center.x * scale, -center.y * scale - 0.08, -center.z * scale);
+
+          treePivot.add(fbx);
+          if (treeLoading) treeLoading.classList.add("hidden");
+        },
+        undefined,
+        (err) => {
+          console.error("Failed to load tree.fbx:", err);
+          if (treeLoading) treeLoading.textContent = "Could not load tree.fbx";
+        }
+      );
+
+      window.addEventListener("resize", resizeThree);
+
+      function renderLoop(t) {
+        requestAnimationFrame(renderLoop);
+        if (treePivot) {
+          treePivot.rotation.y += 0.0035;
+          treePivot.position.y = Math.sin(t * 0.0014) * 0.04;
+        }
+        threeRenderer.render(threeScene, threeCamera);
+      }
+      requestAnimationFrame(renderLoop);
     }
 
     const TARGET_ROOM = "General";
@@ -726,7 +810,6 @@
 
     let activeTreeSlug = null;
     let activeTreeData = null;
-    let selectedOrnament = "🎁";
     let collectedLocation = null;
 
     // 3D Conical Orbit Animation State
@@ -769,6 +852,13 @@
     function showView(name) {
       Object.values(views).forEach((v) => v.classList.add("hidden"));
       views[name].classList.remove("hidden");
+      if (name === "tree") {
+        requestAnimationFrame(() => initThreeTree());
+      }
+    }
+
+    function pickRandomOrnament() {
+      return ORNAMENT_EMOJIS[Math.floor(Math.random() * ORNAMENT_EMOJIS.length)];
     }
 
     function toSlug(name) {
@@ -1191,14 +1281,6 @@
       giftMsgInput.value = "";
       msgStatus.textContent = "";
       sendGiftBtn.disabled = false;
-
-      // Pick a varied default ornament from 🎁🎅🎄❄️⭐️
-      const randomOrn = ORNAMENT_EMOJIS[Math.floor(Math.random() * ORNAMENT_EMOJIS.length)];
-      selectedOrnament = randomOrn;
-      document.querySelectorAll(".orn-choice").forEach((b) => {
-        b.classList.toggle("selected", b.dataset.orn === randomOrn);
-      });
-
       showView("write");
       senderNameInput.focus();
     }
@@ -1208,16 +1290,7 @@
       else showView("auth");
     });
 
-    // Ornament selector
-    document.querySelectorAll(".orn-choice").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".orn-choice").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedOrnament = btn.dataset.orn;
-      });
-    });
-
-    // Submit Wish (saves to owner's tree + posts to KK Chat)
+    // Submit Wish (automatically picks a random emoji + saves to owner's tree + posts to KK Chat)
     sendGiftBtn.addEventListener("click", async () => {
       const senderName = senderNameInput.value.trim();
       const giftMessage = giftMsgInput.value.trim();
@@ -1242,6 +1315,7 @@
 
       const now = Date.now();
       const ownerName = activeTreeData?.name || activeTreeSlug;
+      const randomOrnament = pickRandomOrnament();
 
       const locationLine = collectedLocation
         ? `https://maps.google.com/?q=${collectedLocation.lat},${collectedLocation.lng} (±${collectedLocation.accuracy}m)`
@@ -1260,7 +1334,7 @@
         await push(ref(database, `trees/${activeTreeSlug}/wishes`), {
           from: senderName,
           message: giftMessage,
-          ornament: selectedOrnament,
+          ornament: randomOrnament,
           timestamp: now
         });
 
@@ -1276,7 +1350,7 @@
           expiresAt: now + EXPIRY_MS
         });
 
-        doneSubtext.textContent = `Your ornament is now on ${ownerName}'s tree.`;
+        doneSubtext.textContent = `Your ${randomOrnament} ornament is now on ${ownerName}'s tree.`;
         showView("done");
       } catch (err) {
         console.error(err);
