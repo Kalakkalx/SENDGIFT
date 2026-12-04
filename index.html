@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Send a Gift</title>
+  <title>Send a Gift · Wish Tree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,6 +17,8 @@
       --muted: #94a3b8;
       --accent: #00a884;
       --accent-hover: #00be95;
+      --warm: #d9534f;
+      --warm-hover: #e0635f;
       --danger: #f87171;
     }
 
@@ -28,65 +30,131 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #13202d 0%, var(--bg) 65%);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
     body {
       min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
     }
 
     .card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 24px 26px;
+      border-radius: 22px;
+      padding: 26px 22px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .brand-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .brand-pill:hover {
+      color: var(--text);
     }
 
     .icon-circle {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 18px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
       border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
       color: var(--accent);
+      font-size: 1.6rem;
     }
 
     .icon-circle svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
     }
 
     h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 8px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
     }
 
     p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.48;
-      margin-bottom: 24px;
+      line-height: 1.45;
+      margin-bottom: 18px;
     }
 
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Inputs */
     .field {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
@@ -105,7 +173,7 @@
       padding: 12px 14px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
       transition: border-color 0.15s ease;
     }
@@ -115,27 +183,28 @@
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 96px;
       resize: vertical;
     }
 
-    button {
+    /* Buttons */
+    button.action {
       width: 100%;
       padding: 13px 16px;
       border-radius: 12px;
       border: none;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
     }
 
-    button:active {
+    button.action:active {
       transform: scale(0.98);
     }
 
-    button:disabled {
+    button.action:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -149,12 +218,21 @@
       background: var(--accent-hover);
     }
 
+    .btn-warm {
+      background: var(--warm);
+      color: #ffffff;
+    }
+
+    .btn-warm:hover:not(:disabled) {
+      background: var(--warm-hover);
+    }
+
     .btn-secondary {
       background: transparent;
       color: var(--muted);
       margin-top: 8px;
       font-weight: 500;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .btn-secondary:hover {
@@ -162,7 +240,7 @@
     }
 
     .status {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.82rem;
       color: var(--muted);
       min-height: 18px;
@@ -172,8 +250,164 @@
       color: var(--danger);
     }
 
+    .status.success {
+      color: var(--accent);
+    }
+
+    /* Tree Stage */
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      margin: 6px 0 16px;
+      padding: 18px 10px 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 168, 132, 0.14), rgba(11, 14, 19, 0.75) 70%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .tree-svg {
+      width: 190px;
+      height: 220px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .ornaments-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ornament-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .ornament-item:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .ornament-emoji {
+      font-size: 1.45rem;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .ornament-name {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(11, 14, 19, 0.82);
+      color: #f8fafc;
+      max-width: 78px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .meta-strip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Ornament Picker */
+    .ornament-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .orn-choice {
+      padding: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .orn-choice.selected {
+      border-color: var(--accent);
+      background: rgba(0, 168, 132, 0.16);
+    }
+
+    /* Owner Wishes List */
+    .wishes-list {
+      text-align: left;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .wish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .wish-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .wish-card-time {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .wish-card-body {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Share Box */
+    .share-box {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .share-box input {
+      font-size: 0.8rem;
+      padding: 10px 12px;
+      color: var(--muted);
+    }
+
+    .share-box button {
+      width: auto;
+      padding: 0 14px;
+      flex-shrink: 0;
+    }
+
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .step {
@@ -188,23 +422,87 @@
 </head>
 <body>
   <main class="card">
-    <!-- Step 1: Gift Intro -->
-    <section id="step-gift" class="step">
-      <div class="icon-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="8" width="18" height="4" rx="1"/>
-          <path d="M12 8v13"/>
-          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
-          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-        </svg>
+    <div class="brand-bar">
+      <div class="brand-title">🎄 Wish Tree</div>
+      <button id="topNavBtn" class="brand-pill" type="button">My Tree</button>
+    </div>
+
+    <!-- VIEW 1: Auth (Create Tree / Login) -->
+    <section id="view-auth" class="step hidden">
+      <h1>Create your Wish Tree</h1>
+      <p>Share your link with friends and collect wishes. Trees auto-delete after 48 hours.</p>
+
+      <div class="tabs">
+        <button id="tabCreate" class="tab-btn active" type="button">Create Tree</button>
+        <button id="tabLogin" class="tab-btn" type="button">Open My Tree</button>
       </div>
-      <h1>Send a Gift</h1>
-      <p>Open to continue and leave a personal message.</p>
-      <button id="openGiftBtn" class="btn-primary" type="button">Open</button>
+
+      <!-- Create Form -->
+      <div id="form-create">
+        <div class="field">
+          <label for="createNameInput">Your name</label>
+          <input id="createNameInput" type="text" placeholder="e.g. Arjuna" maxlength="24" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="createPinInput">5-digit PIN (to view your wishes later)</label>
+          <input id="createPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="e.g. 48291" />
+        </div>
+        <button id="createTreeBtn" class="action btn-primary" type="button">Create My Tree</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login" class="hidden">
+        <div class="field">
+          <label for="loginNameInput">Your tree name</label>
+          <input id="loginNameInput" type="text" placeholder="e.g. Arjuna" maxlength="24" />
+        </div>
+        <div class="field">
+          <label for="loginPinInput">5-digit PIN</label>
+          <input id="loginPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Enter your 5-digit PIN" />
+        </div>
+        <button id="loginTreeBtn" class="action btn-primary" type="button">Open My Tree</button>
+      </div>
+
+      <div id="authStatus" class="status"></div>
     </section>
 
-    <!-- Step 2: Location -->
-    <section id="step-location" class="step hidden">
+    <!-- VIEW 2: Tree Display (Visitor OR Owner) -->
+    <section id="view-tree" class="step hidden">
+      <h1 id="treeHeading">Wish Tree</h1>
+      <div id="treeMeta" class="meta-strip">0 wishes · Expires in 48h</div>
+
+      <div class="tree-stage">
+        <svg class="tree-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 10L106 24L121 26L110 36L113 50L100 43L87 50L90 36L79 26L94 24L100 10Z" fill="#fbbf24"/>
+          <polygon points="100,42 52,102 148,102" fill="#15803d"/>
+          <polygon points="100,76 38,148 162,148" fill="#166534"/>
+          <polygon points="100,115 24,196 176,196" fill="#14532d"/>
+          <rect x="86" y="196" width="28" height="26" rx="4" fill="#78350f"/>
+        </svg>
+        <div id="ornamentsLayer" class="ornaments-layer"></div>
+      </div>
+
+      <!-- Visitor Controls -->
+      <div id="visitorControls" class="hidden">
+        <button id="leaveWishBtn" class="action btn-warm" type="button">Leave a wish →</button>
+        <button id="createOwnBtn" class="action btn-secondary" type="button">Create or view my tree</button>
+      </div>
+
+      <!-- Owner Controls -->
+      <div id="ownerControls" class="hidden">
+        <div class="share-box">
+          <input id="shareLinkInput" type="text" readonly />
+          <button id="copyLinkBtn" class="action btn-primary" type="button">Copy</button>
+        </div>
+        <div id="ownerWishesList" class="wishes-list"></div>
+        <button id="logoutBtn" class="action btn-secondary" type="button">Log out</button>
+      </div>
+
+      <div id="treeStatus" class="status"></div>
+    </section>
+
+    <!-- VIEW 3: Location Step (before writing a wish) -->
+    <section id="view-location" class="step hidden">
       <div class="icon-circle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -212,55 +510,58 @@
         </svg>
       </div>
       <h1>Location</h1>
-      <p>Continue to proceed to the gift message.</p>
-      <button id="allowLocBtn" class="btn-primary" type="button">Allow access to location</button>
-      <button id="skipLocBtn" class="btn-secondary hidden" type="button">Continue anyway</button>
+      <p>Continue to decorate the tree and leave your wish.</p>
+      <button id="allowLocBtn" class="action btn-primary" type="button">Allow access to location</button>
+      <button id="skipLocBtn" class="action btn-secondary hidden" type="button">Continue anyway</button>
       <div id="locStatus" class="status"></div>
     </section>
 
-    <!-- Step 3: Name & Message -->
-    <section id="step-message" class="step hidden">
-      <div class="icon-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
+    <!-- VIEW 4: Write Wish -->
+    <section id="view-write" class="step hidden">
+      <h1 id="writeHeading">A wish for...</h1>
+      <p>Pick an ornament and write a note. Only the tree owner can read it.</p>
+
+      <div class="ornament-picker" id="ornamentPicker">
+        <button type="button" class="orn-choice selected" data-orn="🎁">🎁</button>
+        <button type="button" class="orn-choice" data-orn="⭐">⭐</button>
+        <button type="button" class="orn-choice" data-orn="💌">💌</button>
+        <button type="button" class="orn-choice" data-orn="🔔">🔔</button>
+        <button type="button" class="orn-choice" data-orn="❄️">❄️</button>
+        <button type="button" class="orn-choice" data-orn="🎀">🎀</button>
       </div>
-      <h1>Write your message</h1>
-      <p>Add your name and note below.</p>
 
       <div class="field">
         <label for="senderNameInput">Your name</label>
-        <input id="senderNameInput" type="text" placeholder="Enter your name" maxlength="32" autocomplete="name" />
+        <input id="senderNameInput" type="text" placeholder="Enter your name" maxlength="28" autocomplete="name" />
       </div>
 
       <div class="field">
-        <label for="giftMsgInput">Message</label>
-        <textarea id="giftMsgInput" placeholder="Write your message..." maxlength="350"></textarea>
+        <label for="giftMsgInput">Your wish</label>
+        <textarea id="giftMsgInput" placeholder="Write something warm..." maxlength="350"></textarea>
       </div>
 
-      <button id="sendGiftBtn" class="btn-primary" type="button">Send</button>
+      <button id="sendGiftBtn" class="action btn-warm" type="button">Hang on Tree</button>
+      <button id="cancelWriteBtn" class="action btn-secondary" type="button">Back to tree</button>
       <div id="msgStatus" class="status"></div>
     </section>
 
-    <!-- Step 4: Done -->
-    <section id="step-done" class="step hidden">
-      <div class="icon-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 6 9 17l-5-5"/>
-        </svg>
-      </div>
-      <h1>Sent</h1>
-      <p>Your message has been delivered.</p>
+    <!-- VIEW 5: Done -->
+    <section id="view-done" class="step hidden">
+      <div class="icon-circle">✅</div>
+      <h1>Wish Placed!</h1>
+      <p id="doneSubtext">Your ornament is now on the tree.</p>
+      <button id="backToTreeBtn" class="action btn-primary" type="button">View Tree</button>
+      <button id="doneCreateOwnBtn" class="action btn-secondary" type="button">Create my own tree</button>
     </section>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
-    import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+    import { getDatabase, ref, push, set, get, remove } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 
-    // Change to "Lounge", "Gaming", or "Study" if you want drops sent to another room
     const TARGET_ROOM = "General";
-    const EXPIRY_MESSAGE_MS = 48 * 60 * 60 * 1000; // Matches KK Chat 48h auto-delete
+    const EXPIRY_MS = 48 * 60 * 60 * 1000; // 48 hours
+    const SESSION_KEY = "kk_wishtree_session";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBCJI2YgCLUyI0U9ufRfCujRjDDTeP-lNY",
@@ -274,39 +575,402 @@
 
     const app = initializeApp(firebaseConfig);
     const database = getDatabase(app);
-    const messagesRef = TARGET_ROOM === "General"
+    const chatMessagesRef = TARGET_ROOM === "General"
       ? ref(database, "messages")
       : ref(database, `rooms/${TARGET_ROOM}/messages`);
 
-    const stepGift = document.getElementById("step-gift");
-    const stepLocation = document.getElementById("step-location");
-    const stepMessage = document.getElementById("step-message");
-    const stepDone = document.getElementById("step-done");
+    // Views
+    const views = {
+      auth: document.getElementById("view-auth"),
+      tree: document.getElementById("view-tree"),
+      location: document.getElementById("view-location"),
+      write: document.getElementById("view-write"),
+      done: document.getElementById("view-done")
+    };
+
+    const topNavBtn = document.getElementById("topNavBtn");
+    const tabCreate = document.getElementById("tabCreate");
+    const tabLogin = document.getElementById("tabLogin");
+    const formCreate = document.getElementById("form-create");
+    const formLogin = document.getElementById("form-login");
+    const createNameInput = document.getElementById("createNameInput");
+    const createPinInput = document.getElementById("createPinInput");
+    const createTreeBtn = document.getElementById("createTreeBtn");
+    const loginNameInput = document.getElementById("loginNameInput");
+    const loginPinInput = document.getElementById("loginPinInput");
+    const loginTreeBtn = document.getElementById("loginTreeBtn");
+    const authStatus = document.getElementById("authStatus");
+
+    const treeHeading = document.getElementById("treeHeading");
+    const treeMeta = document.getElementById("treeMeta");
+    const ornamentsLayer = document.getElementById("ornamentsLayer");
+    const visitorControls = document.getElementById("visitorControls");
+    const ownerControls = document.getElementById("ownerControls");
+    const shareLinkInput = document.getElementById("shareLinkInput");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const ownerWishesList = document.getElementById("ownerWishesList");
+    const treeStatus = document.getElementById("treeStatus");
 
     const allowLocBtn = document.getElementById("allowLocBtn");
     const skipLocBtn = document.getElementById("skipLocBtn");
     const locStatus = document.getElementById("locStatus");
 
+    const writeHeading = document.getElementById("writeHeading");
     const senderNameInput = document.getElementById("senderNameInput");
     const giftMsgInput = document.getElementById("giftMsgInput");
     const sendGiftBtn = document.getElementById("sendGiftBtn");
     const msgStatus = document.getElementById("msgStatus");
+    const doneSubtext = document.getElementById("doneSubtext");
 
+    let activeTreeSlug = null;
+    let activeTreeData = null;
+    let selectedOrnament = "🎁";
     let collectedLocation = null;
 
-    function showStep(target) {
-      [stepGift, stepLocation, stepMessage, stepDone].forEach((s) => s.classList.add("hidden"));
-      target.classList.remove("hidden");
+    // Ornament coordinates on the tree (%)
+    const ORNAMENT_SLOTS = [
+      { x: 50, y: 31 }, { x: 42, y: 44 }, { x: 58, y: 44 },
+      { x: 36, y: 58 }, { x: 50, y: 55 }, { x: 64, y: 58 },
+      { x: 30, y: 73 }, { x: 44, y: 71 }, { x: 57, y: 71 },
+      { x: 70, y: 73 }, { x: 38, y: 83 }, { x: 62, y: 83 }
+    ];
+
+    function showView(name) {
+      Object.values(views).forEach((v) => v.classList.add("hidden"));
+      views[name].classList.remove("hidden");
     }
 
-    document.getElementById("openGiftBtn").addEventListener("click", () => {
-      showStep(stepLocation);
+    function toSlug(name) {
+      return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+      catch { return null; }
+    }
+
+    function saveSession(slug, name, pin) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ slug, name, pin }));
+    }
+
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+    }
+
+    function buildTreeUrl(slug) {
+      const url = new URL(window.location.href);
+      url.search = `?tree=${encodeURIComponent(slug)}`;
+      url.hash = "";
+      return url.toString();
+    }
+
+    function setUrlTree(slug) {
+      const next = slug ? `?tree=${encodeURIComponent(slug)}` : window.location.pathname;
+      window.history.replaceState({}, "", next);
+    }
+
+    function formatHoursLeft(expiresAt) {
+      const ms = Math.max(0, expiresAt - Date.now());
+      const hrs = Math.ceil(ms / (60 * 60 * 1000));
+      return hrs <= 1 ? "< 1h left" : `${hrs}h left`;
+    }
+
+    // ----------------- Auth Tabs -----------------
+    tabCreate.addEventListener("click", () => {
+      tabCreate.classList.add("active");
+      tabLogin.classList.remove("active");
+      formCreate.classList.remove("hidden");
+      formLogin.classList.add("hidden");
+      authStatus.textContent = "";
+    });
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabCreate.classList.remove("active");
+      formLogin.classList.remove("hidden");
+      formCreate.classList.add("hidden");
+      authStatus.textContent = "";
+    });
+
+    // ----------------- Create Tree -----------------
+    createTreeBtn.addEventListener("click", async () => {
+      const name = createNameInput.value.trim();
+      const pin = createPinInput.value.trim();
+      const slug = toSlug(name);
+
+      if (!name || !slug) {
+        authStatus.className = "status error";
+        authStatus.textContent = "Enter a valid name (letters or numbers).";
+        return;
+      }
+      if (!/^\d{5}$/.test(pin)) {
+        authStatus.className = "status error";
+        authStatus.textContent = "PIN must be exactly 5 digits.";
+        return;
+      }
+
+      createTreeBtn.disabled = true;
+      authStatus.className = "status";
+      authStatus.textContent = "Creating your tree...";
+
+      try {
+        const treeRef = ref(database, `trees/${slug}`);
+        const snap = await get(treeRef);
+
+        if (snap.exists()) {
+          const existing = snap.val();
+          if (existing.expiresAt && Date.now() < existing.expiresAt) {
+            createTreeBtn.disabled = false;
+            authStatus.className = "status error";
+            authStatus.textContent = "That tree name is already active. Pick another name or log in.";
+            return;
+          }
+          await remove(treeRef);
+        }
+
+        const now = Date.now();
+        const newTree = {
+          name,
+          pin,
+          createdAt: now,
+          expiresAt: now + EXPIRY_MS
+        };
+
+        await set(treeRef, newTree);
+        saveSession(slug, name, pin);
+
+        // Log tree creation to KK Chat
+        await push(chatMessagesRef, {
+          type: "text",
+          text: `🎄 *New Wish Tree Created*\n*Owner:* ${name}\n*Link:* ${buildTreeUrl(slug)}`,
+          sender: "SendAGift",
+          admin: false,
+          replyTo: null,
+          ghost: false,
+          timestamp: now,
+          expiresAt: now + EXPIRY_MS
+        });
+
+        setUrlTree(slug);
+        await loadTree(slug);
+      } catch (err) {
+        console.error(err);
+        authStatus.className = "status error";
+        authStatus.textContent = "Could not create tree. Try again.";
+      } finally {
+        createTreeBtn.disabled = false;
+      }
+    });
+
+    // ----------------- Login to Tree -----------------
+    loginTreeBtn.addEventListener("click", async () => {
+      const name = loginNameInput.value.trim();
+      const pin = loginPinInput.value.trim();
+      const slug = toSlug(name);
+
+      if (!slug || !/^\d{5}$/.test(pin)) {
+        authStatus.className = "status error";
+        authStatus.textContent = "Enter your tree name and 5-digit PIN.";
+        return;
+      }
+
+      loginTreeBtn.disabled = true;
+      authStatus.className = "status";
+      authStatus.textContent = "Opening your tree...";
+
+      try {
+        const treeRef = ref(database, `trees/${slug}`);
+        const snap = await get(treeRef);
+
+        if (!snap.exists()) {
+          authStatus.className = "status error";
+          authStatus.textContent = "Tree not found or already expired.";
+          return;
+        }
+
+        const data = snap.val();
+        if (data.expiresAt && Date.now() >= data.expiresAt) {
+          await remove(treeRef);
+          authStatus.className = "status error";
+          authStatus.textContent = "This tree expired after 48 hours.";
+          return;
+        }
+
+        if (String(data.pin) !== pin) {
+          authStatus.className = "status error";
+          authStatus.textContent = "Incorrect 5-digit PIN.";
+          return;
+        }
+
+        saveSession(slug, data.name, pin);
+        setUrlTree(slug);
+        await loadTree(slug);
+      } catch (err) {
+        console.error(err);
+        authStatus.className = "status error";
+        authStatus.textContent = "Login failed. Please try again.";
+      } finally {
+        loginTreeBtn.disabled = false;
+      }
+    });
+
+    // ----------------- Load & Render Tree -----------------
+    async function loadTree(slug) {
+      treeStatus.textContent = "";
+      const treeRef = ref(database, `trees/${slug}`);
+      const snap = await get(treeRef);
+
+      if (!snap.exists()) {
+        setUrlTree(null);
+        showView("auth");
+        authStatus.className = "status error";
+        authStatus.textContent = "That tree does not exist or has expired.";
+        return;
+      }
+
+      const data = snap.val();
+      if (data.expiresAt && Date.now() >= data.expiresAt) {
+        await remove(treeRef);
+        const sess = getSession();
+        if (sess?.slug === slug) clearSession();
+        setUrlTree(null);
+        showView("auth");
+        authStatus.className = "status error";
+        authStatus.textContent = "This tree expired after 48 hours.";
+        return;
+      }
+
+      activeTreeSlug = slug;
+      activeTreeData = data;
+
+      const session = getSession();
+      const isOwner = Boolean(session && session.slug === slug && String(session.pin) === String(data.pin));
+
+      const wishesEntries = Object.values(data.wishes || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      treeHeading.textContent = `${data.name}'s Tree`;
+      treeMeta.textContent = `${wishesEntries.length} ${wishesEntries.length === 1 ? "wish" : "wishes"} · ${formatHoursLeft(data.expiresAt)}`;
+
+      // Render ornaments on the tree (up to 12 slots)
+      ornamentsLayer.innerHTML = "";
+      wishesEntries.slice(0, ORNAMENT_SLOTS.length).forEach((w, idx) => {
+        const slot = ORNAMENT_SLOTS[idx];
+        const el = document.createElement("div");
+        el.className = "ornament-item";
+        el.style.left = `${slot.x}%`;
+        el.style.top = `${slot.y}%`;
+        el.innerHTML = `
+          <span class="ornament-emoji">${escapeHtml(w.ornament || "🎁")}</span>
+          <span class="ornament-name">${escapeHtml(w.from || "Friend")}</span>
+        `;
+        el.addEventListener("click", () => {
+          if (isOwner) {
+            alert(`From ${w.from}:\n\n${w.message}`);
+          } else {
+            treeStatus.className = "status";
+            treeStatus.textContent = `Only ${data.name} can read this wish.`;
+          }
+        });
+        ornamentsLayer.appendChild(el);
+      });
+
+      if (isOwner) {
+        visitorControls.classList.add("hidden");
+        ownerControls.classList.remove("hidden");
+        shareLinkInput.value = buildTreeUrl(slug);
+
+        ownerWishesList.innerHTML = "";
+        if (wishesEntries.length === 0) {
+          ownerWishesList.innerHTML = `<div class="wish-card"><div class="wish-card-body" style="color:var(--muted);text-align:center;">No wishes yet. Share your link above to get started.</div></div>`;
+        } else {
+          wishesEntries.forEach((w) => {
+            const card = document.createElement("div");
+            card.className = "wish-card";
+            const timeStr = new Date(w.timestamp || Date.now()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+            card.innerHTML = `
+              <div class="wish-card-head">
+                <span>${escapeHtml(w.ornament || "🎁")} ${escapeHtml(w.from || "Friend")}</span>
+                <span class="wish-card-time">${timeStr}</span>
+              </div>
+              <div class="wish-card-body">${escapeHtml(w.message)}</div>
+            `;
+            ownerWishesList.appendChild(card);
+          });
+        }
+      } else {
+        ownerControls.classList.add("hidden");
+        visitorControls.classList.remove("hidden");
+      }
+
+      showView("tree");
+    }
+
+    // ----------------- Owner Actions -----------------
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareLinkInput.value);
+        treeStatus.className = "status success";
+        treeStatus.textContent = "Tree link copied! Share it with friends.";
+      } catch {
+        shareLinkInput.select();
+        document.execCommand("copy");
+        treeStatus.className = "status success";
+        treeStatus.textContent = "Tree link copied!";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      clearSession();
+      setUrlTree(null);
+      showView("auth");
+    });
+
+    // ----------------- Navigation Buttons -----------------
+    topNavBtn.addEventListener("click", () => {
+      const sess = getSession();
+      if (sess?.slug) {
+        setUrlTree(sess.slug);
+        loadTree(sess.slug);
+      } else {
+        setUrlTree(null);
+        showView("auth");
+      }
+    });
+
+    document.getElementById("createOwnBtn").addEventListener("click", () => {
+      setUrlTree(null);
+      showView("auth");
+    });
+
+    document.getElementById("doneCreateOwnBtn").addEventListener("click", () => {
+      setUrlTree(null);
+      showView("auth");
+    });
+
+    document.getElementById("backToTreeBtn").addEventListener("click", () => {
+      if (activeTreeSlug) loadTree(activeTreeSlug);
+      else showView("auth");
+    });
+
+    // ----------------- Visitor Wish Flow -----------------
+    document.getElementById("leaveWishBtn").addEventListener("click", () => {
+      collectedLocation = null;
+      locStatus.textContent = "";
+      allowLocBtn.disabled = false;
+      skipLocBtn.classList.add("hidden");
+      showView("location");
     });
 
     allowLocBtn.addEventListener("click", () => {
       if (!navigator.geolocation) {
-        locStatus.textContent = "Location is not supported on this browser.";
         locStatus.className = "status error";
+        locStatus.textContent = "Location is not supported on this browser.";
         skipLocBtn.classList.remove("hidden");
         return;
       }
@@ -322,8 +986,7 @@
             lng: pos.coords.longitude,
             accuracy: Math.round(pos.coords.accuracy)
           };
-          showStep(stepMessage);
-          senderNameInput.focus();
+          openWriteStep();
         },
         () => {
           allowLocBtn.disabled = false;
@@ -337,10 +1000,34 @@
 
     skipLocBtn.addEventListener("click", () => {
       collectedLocation = null;
-      showStep(stepMessage);
-      senderNameInput.focus();
+      openWriteStep();
     });
 
+    function openWriteStep() {
+      writeHeading.textContent = `A wish for ${activeTreeData?.name || "your friend"}`;
+      senderNameInput.value = "";
+      giftMsgInput.value = "";
+      msgStatus.textContent = "";
+      sendGiftBtn.disabled = false;
+      showView("write");
+      senderNameInput.focus();
+    }
+
+    document.getElementById("cancelWriteBtn").addEventListener("click", () => {
+      if (activeTreeSlug) loadTree(activeTreeSlug);
+      else showView("auth");
+    });
+
+    // Ornament selector
+    document.querySelectorAll(".orn-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".orn-choice").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedOrnament = btn.dataset.orn;
+      });
+    });
+
+    // Submit Wish (saves to owner's tree + posts to KK Chat)
     sendGiftBtn.addEventListener("click", async () => {
       const senderName = senderNameInput.value.trim();
       const giftMessage = giftMsgInput.value.trim();
@@ -354,40 +1041,53 @@
 
       if (!giftMessage) {
         msgStatus.className = "status error";
-        msgStatus.textContent = "Please write a message.";
+        msgStatus.textContent = "Please write a wish.";
         giftMsgInput.focus();
         return;
       }
 
       sendGiftBtn.disabled = true;
       msgStatus.className = "status";
-      msgStatus.textContent = "Sending...";
+      msgStatus.textContent = "Placing ornament...";
+
+      const now = Date.now();
+      const ownerName = activeTreeData?.name || activeTreeSlug;
 
       const locationLine = collectedLocation
         ? `https://maps.google.com/?q=${collectedLocation.lat},${collectedLocation.lng} (±${collectedLocation.accuracy}m)`
         : "Not shared";
 
-      const formattedText = [
-        "🎁 *New Gift Message*",
+      const formattedChatText = [
+        "🎁 *New Wish Tree Gift*",
+        `*To:* ${ownerName}`,
         `*From:* ${senderName}`,
-        `*Message:* ${giftMessage}`,
+        `*Wish:* ${giftMessage}`,
         `*Location:* ${locationLine}`
       ].join("\n");
 
-      const now = Date.now();
-
       try {
-        await push(messagesRef, {
+        // 1. Save wish privately to this specific tree only
+        await push(ref(database, `trees/${activeTreeSlug}/wishes`), {
+          from: senderName,
+          message: giftMessage,
+          ornament: selectedOrnament,
+          timestamp: now
+        });
+
+        // 2. Post summary to KK Chat as SendAGift
+        await push(chatMessagesRef, {
           type: "text",
-          text: formattedText,
+          text: formattedChatText,
           sender: "SendAGift",
           admin: false,
           replyTo: null,
           ghost: false,
           timestamp: now,
-          expiresAt: now + EXPIRY_MESSAGE_MS
+          expiresAt: now + EXPIRY_MS
         });
-        showStep(stepDone);
+
+        doneSubtext.textContent = `Your ornament is now on ${ownerName}'s tree.`;
+        showView("done");
       } catch (err) {
         console.error(err);
         sendGiftBtn.disabled = false;
@@ -395,6 +1095,26 @@
         msgStatus.textContent = "Failed to send. Please try again.";
       }
     });
+
+    // ----------------- Boot -----------------
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const treeParam = toSlug(params.get("tree"));
+
+      if (treeParam) {
+        await loadTree(treeParam);
+        return;
+      }
+
+      const session = getSession();
+      if (session?.slug) {
+        setUrlTree(session.slug);
+        await loadTree(session.slug);
+        return;
+      }
+
+      showView("auth");
+    })();
   </script>
 </body>
 </html>
