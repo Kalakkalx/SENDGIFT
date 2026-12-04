@@ -427,7 +427,7 @@
     <!-- VIEW 1: Auth (Create Tree / Login) -->
     <section id="view-auth" class="step hidden">
       <h1>Create your Wish Tree</h1>
-      <p>Share your link with friends and collect wishes. Trees auto-delete after 48 hours.</p>
+      <p>Share your link with friends and collect wishes. Trees auto-delete after 72 hours.</p>
 
       <div class="tabs">
         <button id="tabCreate" class="tab-btn active" type="button">Create Tree</button>
@@ -464,7 +464,7 @@
     <!-- VIEW 2: Tree Display (Visitor OR Owner) -->
     <section id="view-tree" class="step hidden">
       <h1 id="treeHeading">Wish Tree</h1>
-      <div id="treeMeta" class="meta-strip">0 wishes · Expires in 48h</div>
+      <div id="treeMeta" class="meta-strip">0 wishes · Expires in 72h</div>
 
       <div class="tree-stage">
         <div class="snow-layer"></div>
@@ -650,7 +650,8 @@
     }
 
     const TARGET_ROOM = "General";
-    const EXPIRY_MS = 48 * 60 * 60 * 1000;
+    const TREE_EXPIRY_MS = 72 * 60 * 60 * 1000; // 72 hours for Wish Trees
+    const CHAT_EXPIRY_MS = 48 * 60 * 60 * 1000; // 48 hours for KK Chat messages
     const SESSION_KEY = "kk_wishtree_session";
     const ORNAMENT_EMOJIS = ["🎁", "🎅", "🎄", "❄️", "⭐️"];
 
@@ -858,7 +859,7 @@
         }
 
         const now = Date.now();
-        await set(treeRef, { name, pin, createdAt: now, expiresAt: now + EXPIRY_MS });
+        await set(treeRef, { name, pin, createdAt: now, expiresAt: now + TREE_EXPIRY_MS });
         saveSession(slug, name, pin);
 
         await push(chatMessagesRef, {
@@ -869,7 +870,7 @@
           replyTo: null,
           ghost: false,
           timestamp: now,
-          expiresAt: now + EXPIRY_MS
+          expiresAt: now + CHAT_EXPIRY_MS
         });
 
         setUrlTree(slug);
@@ -913,7 +914,7 @@
         if (data.expiresAt && Date.now() >= data.expiresAt) {
           await remove(treeRef);
           authStatus.className = "status error";
-          authStatus.textContent = "This tree expired after 48 hours.";
+          authStatus.textContent = "This tree expired after 72 hours.";
           return;
         }
 
@@ -959,7 +960,7 @@
         setUrlTree(null);
         showView("auth");
         authStatus.className = "status error";
-        authStatus.textContent = "This tree expired after 48 hours.";
+        authStatus.textContent = "This tree expired after 72 hours.";
         return;
       }
 
@@ -1235,7 +1236,7 @@
           replyTo: null,
           ghost: false,
           timestamp: now,
-          expiresAt: now + EXPIRY_MS
+          expiresAt: now + CHAT_EXPIRY_MS
         });
 
         doneSubtext.textContent = `Your ${randomOrnament} ornament is now on ${ownerName}'s tree.`;
